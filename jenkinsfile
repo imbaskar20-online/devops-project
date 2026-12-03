@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     stages {
-        stage('Welcome') {
+        stage('Checkout') {
             steps {
-                echo 'Welcome to DevOps Project!'
+                checkout scm
+                echo 'GitHub Checkout Successful!'
             }
         }
 
@@ -14,10 +15,25 @@ pipeline {
             }
         }
 
-        stage('Success') {
+        stage('Docker Build') {
             steps {
-                echo 'Jenkins Pipeline Successful!'
+                sh 'docker build -t baskar20-portfolio:latest .'
             }
+        }
+
+        stage('Verify Image') {
+            steps {
+                sh 'docker images baskar20-portfolio'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Baskar20 Portfolio Docker Build Successful!'
+        }
+        failure {
+            echo 'Docker Build Failed!'
         }
     }
 }
