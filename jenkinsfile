@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Welcome') {
+            steps {
+                echo 'Welcome to DevOps Project!'
+            }
+        }
+
+        stage('Docker Check') {
+            steps {
+                sh 'docker --version'
+            }
+        }
+
+        stage('Success') {
+            steps {
+                echo 'Jenkins Pipeline Successful!'
+            }
+        }
+    }
+}
