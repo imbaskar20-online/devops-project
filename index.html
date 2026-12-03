@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baskar20 | DevOps Engineer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080d1a;
+    --card: #111a2c;
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --green: #22c55e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 25px;
+    border-bottom: 1px solid #263247;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 90px 0;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    margin: 20px 0;
+    line-height: 1.1;
+}
+
+h1 span {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 580px;
+}
+
+.role {
+    color: var(--green);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    background: var(--blue);
+    color: #08111f;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.profile {
+    width: 310px;
+    height: 390px;
+    flex-shrink: 0;
+    border-radius: 25px;
+    padding: 7px;
+    background: linear-gradient(140deg, var(--blue), var(--purple));
+    box-shadow: 0 0 55px rgba(56,189,248,.15);
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 20px;
+}
+
+.section {
+    margin: 55px 0;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.about {
+    background: var(--card);
+    border: 1px solid #263247;
+    padding: 30px;
+    border-radius: 15px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #263247;
+    border-radius: 15px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.status {
+    color: var(--green);
+    font-size: 11px;
+    margin-top: 15px;
+    display: inline-block;
+    font-weight: 700;
+}
+
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.stage {
+    background: var(--card);
+    border: 1px solid #263247;
+    border-radius: 12px;
+    text-align: center;
+    padding: 22px 10px;
+}
+
+.stage .check {
+    color: var(--green);
+    font-size: 24px;
+}
+
+.stage h3 {
+    font-size: 15px;
+    margin: 12px 0 7px;
+}
+
+.stage p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.terminal {
+    background: #030712;
+    border: 1px solid #263247;
+    border-radius: 12px;
+    padding: 25px;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 2;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+.green {
+    color: var(--green);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.contact {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #263247;
+    padding: 40px 20px;
+    border-radius: 15px;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid #263247;
+    padding: 30px 10px;
+    margin-top: 60px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 55px 0;
+    }
+
+    .profile {
+        width: 240px;
+        height: 300px;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+    <div class="logo">BASKAR<span>.</span></div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Hi, I'm <span>Baskar</span></h1>
+
+        <div class="role">
+            DevOps & Cloud Engineering Enthusiast
+        </div>
+
+        <p>
+            Passionate about cloud technologies, automation,
+            containerization and modern infrastructure.
+            Building reliable and scalable applications
+            using DevOps tools and AWS cloud services.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+    </div>
+
+    <div class="profile">
+        <img src="profile.jpg" alt="Baskar Profile Photo">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about">
+        Hello! I'm Baskar, passionate about DevOps and
+        Cloud Engineering.
+
+        <br><br>
+
+        I am working on hands-on projects involving AWS EC2,
+        Linux, Docker, Jenkins and GitHub.
+
+        <br><br>
+
+        My goal is to develop practical skills in CI/CD,
+        cloud infrastructure, automation and container
+        orchestration.
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>AWS Cloud</h3>
+            <p>Amazon EC2 and cloud infrastructure fundamentals.</p>
+            <span class="status">● PRACTICING</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐳</div>
+            <h3>Docker</h3>
+            <p>Containerization and application deployment.</p>
+            <span class="status">● PRACTICING</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Jenkins</h3>
+            <p>CI/CD pipeline automation and build integration.</p>
+            <span class="status">● PRACTICING</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐙</div>
+            <h3>Git & GitHub</h3>
+            <p>Version control and source code management.</p>
+            <span class="status">● PRACTICING</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐧</div>
+            <h3>Linux</h3>
+            <p>Ubuntu, terminal commands and server administration.</p>
+            <span class="status">● PRACTICING</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">☸️</div>
+            <h3>Kubernetes</h3>
+            <p>Container orchestration learning roadmap.</p>
+            <span class="status">○ PLANNED</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>CI/CD Pipeline</h3>
+            <p>
+                GitHub integrated with Jenkins to automate
+                application build processes.
+            </p>
+            <span class="status">● BUILD SUCCESSFUL</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐳</div>
+            <h3>Docker Web Application</h3>
+            <p>
+                Containerized web application using
+                Docker and Nginx.
+            </p>
+            <span class="status">● IN PROGRESS</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>AWS Infrastructure</h3>
+            <p>
+                Linux server deployment and cloud
+                infrastructure using Amazon EC2.
+            </p>
+            <span class="status">● IN PROGRESS</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PIPELINE -->
+
+<section class="section">
+
+    <h2 class="section-title">CI/CD <span>Workflow</span></h2>
+
+    <div class="pipeline">
+
+        <div class="stage">
+            <div class="check">✓</div>
+            <h3>GitHub</h3>
+            <p>Source Code</p>
+        </div>
+
+        <div class="stage">
+            <div class="check">✓</div>
+            <h3>Jenkins</h3>
+            <p>Automation</p>
+        </div>
+
+        <div class="stage">
+            <div class="check">✓</div>
+            <h3>Docker</h3>
+            <p>Container Build</p>
+        </div>
+
+        <div class="stage">
+            <div class="check">○</div>
+            <h3>Deployment</h3>
+            <p>Next Stage</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TERMINAL -->
+
+<section class="section">
+
+    <h2 class="section-title">Infrastructure <span>Console</span></h2>
+
+    <div class="terminal">
+
+        <div class="green">baskar@devops:~$ whoami</div>
+        <div class="blue">Baskar20</div>
+
+        <div class="green">baskar@devops:~$ docker --version</div>
+        <div>Docker installed</div>
+
+        <div class="green">baskar@devops:~$ systemctl status jenkins</div>
+        <div class="green">Jenkins service running</div>
+
+        <div class="green">baskar@devops:~$ echo "Welcome to my portfolio"</div>
+        <div class="blue">Welcome to my portfolio</div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+    <div class="8946082900">
+
+        <h2>Let's Connect</h2>
+
+        <p>
+            Interested in DevOps, Cloud Engineering
+            and automation opportunities.
+        </p>
+
+        <a href="https://github.com/imbaskar20-online"
+           target="_blank"
+           class="btn">
+           Visit My GitHub
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Baskar20 | DevOps & Cloud Portfolio</p>
+
+    <p style="margin-top:10px">
+        Built with HTML, CSS, Docker, Jenkins & AWS
+    </p>
+
+</footer>
+
+</div>
+
+</body>
+</html>
